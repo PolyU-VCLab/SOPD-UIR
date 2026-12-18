@@ -24,12 +24,10 @@
 
 ## 💡 Key Idea: Why Sub-trajectory On-Policy Distillation (SOPD)?
 
-Unified image restoration (UIR) models suffer from **task interference** across heterogeneous degradations. Existing T2I-based approaches mitigate this by modifying the architecture (e.g., degradation prompt encoders, task routers, or MoE), adding extra parameters and inference overhead. **On-policy distillation (OPD)** offers an architecture-free post-training alternative—guiding a single task-prompt-free model along its *own* denoising trajectories using specialized task teachers.
+Unified image restoration (UIR) models suffer from task interference across diverse degradations. Instead of adding extra modules (degradation prompt encoders, task routers, or MoE) that increase inference cost, we keep one plain, task-prompt-free model and resolve task conflicts via post-training:
 
-However, directly applying full-trajectory OPD to UIR faces two core bottlenecks that motivate **SOPD**:
-
-1. **Full-trajectory OPD is prohibitively expensive** — Backpropagating through every denoising step ($T = 40$) dominates training time and memory. **SOPD** keeps the **complete no-grad on-policy rollout** (so intermediate states stay strictly on-policy without distribution drift), but restricts gradient updates to a **randomly sampled $w$-step window** ($w = 5$) at each iteration. Over training, random windows cover the entire trajectory—cutting optimization cost by **7.9×** (total **3.5×**) while matching full-trajectory OPD (`27.55` vs. `27.59 dB` PSNR).
-2. **RL teachers and transition losses fall short for faithful restoration** — Unlike T2I generation, UIR demands pixel-level fidelity where RL-tuned teachers struggle to improve over the base model, and transition/noise/clean-image losses introduce timestep-dependent reweighting. We instead pair independently fine-tuned **task-specific supervised teachers** with **velocity-space alignment**, enabling a single task-prompt-free student to approach task-specific teacher quality—and retain these gains even after **single-step distillation (`SOPD-UIR-s1`)**.
+1. **Why On-Policy Distillation (OPD)?** — Standard off-policy distillation supervises noisy GT latents rather than the states the student actually visits at inference, while RL struggles to design pixel-faithful rewards. OPD lets task-specific teachers correct the student directly along its *own* denoising trajectories—resolving task conflicts with **zero architectural overhead**.
+2. **Why Sub-trajectory OPD (SOPD)?** — Full-trajectory OPD backpropagates through all 40 denoising steps, dominating training time and memory. SOPD keeps the full no-grad rollout (staying strictly on-policy) but restricts gradient updates to a **random 5-step window** per iteration—cutting optimization time by **7.9×** while matching full OPD (`27.55` vs. `27.59 dB`).
 
 ```python
 # --- Sampling (no gradient) ---
