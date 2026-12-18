@@ -8,7 +8,7 @@
   <a href="https://scholar.google.com/citations?user=ZCDjTn8AAAAJ&hl=en"><b>Lingchen Sun</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=Qt4WlSkAAAAJ&hl=en"><b>Yuhui Wu</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=0Z89rfUAAAAJ&hl=en"><b>Jixin Zhao</b></a><sup>1,2</sup> &nbsp;|&nbsp;
-  <a href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ&hl=en"><b>Lei Zhang</b></a><sup>1,2,+</sup>
+  <a href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ&hl=en"><b>Lei Zhang</b></a><sup>1,2</sup>
 </p>
 
 <p align="center"><sup>1</sup> The Hong Kong Polytechnic University, <sup>2</sup> OPPO Research Institute
