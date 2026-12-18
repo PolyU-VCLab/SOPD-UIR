@@ -20,7 +20,47 @@
 </p>
 
 ---
+## 💡 Key Idea: Enhance UIR via on-policy post-training, not heavier architectures
 
-> **TL;DR** — Improve a task-prompt-free generative unified image restoration (UIR) model **without changing its architecture** by guiding it along its own denoising trajectories with task-specific teachers. **Sub-trajectory On-Policy Distillation (SOPD)** accelerates optimization by **7.9×** (**3.5×** per iteration), boosts average PSNR by **+1.04 dB** across 7 restoration tasks, and preserves its gains in a **single-step** model (**SOPD-UIR-s1**).
+Existing T2I-based unified image restoration (UIR) methods mitigate task interference by introducing degradation-aware prompt encoders, task routers, or MoE modules—adding architectural complexity and inference-time overhead.
+
+**SOPD-UIR removes the architectural overhead.** Starting from a task-prompt-free baseline (`TF-UIR`, fine-tuned from `Qwen-Image-Edit` with LoRA), we post-train the unified model along its **own generation trajectories** using independently trained task-specific teachers—while restricting gradient updates to a randomly sampled local trajectory window:
+
+```python
+# 1. Full on-policy rollout conditioned on the LQ image (no gradient)
+trajectory = rollout(student, lq_img, steps=T)          # {x_T, ..., x_0}
+
+# 2. Sample a w-step window and align velocity predictions with task-k teacher
+s = randint(1, T - w + 1)
+loss = sum(mse(student_v(x_t, lq_img), teacher_k_v(x_t, lq_img))
+           for t in range(s, s + w))
+```
+---
+
+## 📅 Release Plan
+
+- [ ] Release inference and evaluation scripts
+- [ ] Release pre-trained checkpoints (`TF-UIR`, `SOPD-UIR`, `SOPD-UIR-s1`)
+- [ ] Release SOPD post-training and single-step distillation code
 
 ---
+
+## 📝 Citation
+
+If you find this work helpful, please consider citing:
+
+```bibtex
+@article{yi2026sopduir,
+  title   = {SOPD-UIR: Generative Unified Image Restoration via Sub-trajectory On-Policy Distillation},
+  author  = {Yi, Qiaosi and Zhang, Zhengqiang and Liu, Shuaizheng and Xie, Chenxi and
+             Sun, Lingchen and Wu, Yuhui and Zhao, Jixin and Zhang, Lei},
+  journal = {arXiv preprint arXiv:2612.xxxxx},
+  year    = {2026}
+}
+```
+
+---
+
+## ⚖️ License
+
+Released under the **Apache License 2.0** — the `LICENSE` file will be included together with the code release. Datasets and backbone models used in this work retain their own licenses; please follow them when reproducing the results above.
