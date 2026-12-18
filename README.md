@@ -19,10 +19,6 @@
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License" height="20"></a>
 </p>
 
-<p align="center"><img src="assets/fig1.png" width="90%" alt="PSNR and LPIPS comparison across seven image restoration tasks"></p>
-
-<p align="center"><sub><b>Figure 1.</b> Performance comparison between <b>SOPD-UIR</b> and its task-prompt-free baseline <b>TF-UIR</b> (the starting point for SOPD post-training) in terms of PSNR and LPIPS across seven image restoration tasks. <b>SOPD-UIR-s1</b> and <b>TF-UIR-s1</b> denote their single-step variants. SOPD-UIR consistently outperforms TF-UIR across all tasks, and the gains transfer directly to single-step restoration.</sub></p>
-
 ---
 
 > **TL;DR** — Improve a task-prompt-free generative unified image restoration (UIR) model **without changing its architecture** by guiding it along its own denoising trajectories with task-specific teachers. **Sub-trajectory On-Policy Distillation (SOPD)** accelerates optimization by **7.9×** (**3.5×** per iteration), boosts average PSNR by **+1.04 dB** across 7 restoration tasks, and preserves its gains in a **single-step** model (**SOPD-UIR-s1**).
