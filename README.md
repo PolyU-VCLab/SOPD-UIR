@@ -4,7 +4,7 @@
   <a href="https://scholar.google.com/citations?user=y5bqy0AAAAAJ&hl=en"><b>Qiaosi Yi</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=UX26wSMAAAAJ&hl=en"><b>Zhengqiang Zhang</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=wzdCc-QAAAAJ&hl=en"><b>Shuaizheng Liu</b></a><sup>1,2</sup> &nbsp;|&nbsp;
-  <a href="https://github.com/xiechenxi99"><b>Chenxi Xie</b></a><sup>1,2</sup> &nbsp;|&nbsp;
+  <a href="https://scholar.google.com/citations?user=deOgt-MAAAAJ&hl=zh-CN"><b>Chenxi Xie</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=ZCDjTn8AAAAJ&hl=en"><b>Lingchen Sun</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=Qt4WlSkAAAAJ&hl=en"><b>Yuhui Wu</b></a><sup>1,2</sup> &nbsp;|&nbsp;
   <a href="https://scholar.google.com/citations?user=0Z89rfUAAAAJ&hl=en"><b>Jixin Zhao</b></a><sup>1,2</sup> &nbsp;|&nbsp;
