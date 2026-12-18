@@ -11,7 +11,7 @@
   <a href="https://scholar.google.com/citations?user=tAK5l1IAAAAJ&hl=en"><b>Lei Zhang</b></a><sup>1,2,+</sup>
 </p>
 
-<p align="center"><sup>1</sup> The Hong Kong Polytechnic University &nbsp;&nbsp;·&nbsp;&nbsp; <sup>2</sup> OPPO Research Institute &nbsp;&nbsp;·&nbsp;&nbsp; <sup>+</sup> Corresponding author</p>
+<p align="center"><sup>1</sup> The Hong Kong Polytechnic University, <sup>2</sup> OPPO Research Institute
 
 <p align="center">
   <img src="https://img.shields.io/badge/Preprint-2026-blue.svg" alt="Preprint" height="20">
