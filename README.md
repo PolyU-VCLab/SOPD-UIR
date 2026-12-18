@@ -24,17 +24,25 @@
 
 Existing T2I-based unified image restoration (UIR) methods mitigate task interference by introducing degradation-aware prompt encoders, task routers, or MoE modules—adding architectural complexity and inference-time overhead.
 
-**SOPD-UIR removes the architectural overhead.** Starting from a task-prompt-free baseline (`TF-UIR`, fine-tuned from `Qwen-Image-Edit` with LoRA), we post-train the unified model along its **own generation trajectories** using independently trained task-specific teachers—while restricting gradient updates to a randomly sampled local trajectory window:
+**SOPD-UIR removes the architectural overhead.** Starting from a task-prompt-free baseline (`TF-UIR`, fine-tuned from `Qwen-Image-Edit` with LoRA), we post-train the unified model along its **own generation trajectories** using frozen task-specific teachers (which take explicit task prompts $c_k$, while the student stays task-prompt-free). Following our two-stage **Sampling & Optimization** procedure, gradients are restricted to a randomly sampled $w$-step sub-trajectory window:
 
 ```python
-# 1. Full on-policy rollout conditioned on the LQ image (no gradient)
-trajectory = rollout(student, lq_img, steps=T)          # {x_T, ..., x_0}
+# --- Sampling (no gradient) ---
+s = randint(1, T - w + 1)                                   # uniform window start (synced across ranks)
+z_lq = vae.encode(y)                                        # LQ latent for sample (y, k, c_k)
+with torch.no_grad():
+    traj = rollout(student, z_lq, steps=T)                  # full on-policy rollout {x_0, ..., x_T}
+window = [traj[j].detach() for j in range(s, s + w)]        # extract & stopgrad w consecutive states
 
-# 2. Sample a w-step window and align velocity predictions with task-k teacher
-s = randint(1, T - w + 1)
-loss = sum(mse(student_v(x_t, lq_img), teacher_k_v(x_t, lq_img))
-           for t in range(s, s + w))
+# --- Optimization (gradients restricted to the w-step window) ---
+for j, x_j in zip(range(s, s + w), window):
+    with torch.no_grad():
+        v_tea = teacher_k(x_j, z_lq, timesteps[j], c_k)     # frozen task-k teacher (w/ task prompt c_k)
+    v_stu = student(x_j, z_lq, timesteps[j])                # task-prompt-free student
+    mse(v_stu, v_tea).backward()                            # backprop & accumulate student LoRA gradients
+optimizer.step()                                            # update student LoRA parameters
 ```
+
 ---
 
 ## 📅 Release Plan
