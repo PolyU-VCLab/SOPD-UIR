@@ -47,6 +47,14 @@ optimizer.step()                                            # update student LoR
 
 ---
 
+## 📅 Release Plan
+
+- [ ] Release inference and evaluation scripts
+- [ ] Release pre-trained checkpoints (`TF-UIR`, `SOPD-UIR`, `SOPD-UIR-s1`)
+- [ ] Release SOPD post-training and single-step distillation code
+
+---
+
 ## 📐 Method
 
 <p align="center"><img src="assets/pipeline.png" width="100%" alt="SOPD framework overview"></p>
@@ -62,13 +70,6 @@ optimizer.step()                                            # update student LoR
 
 ---
 
-## 📅 Release Plan
-
-- [ ] Release inference and evaluation scripts
-- [ ] Release pre-trained checkpoints (`TF-UIR`, `SOPD-UIR`, `SOPD-UIR-s1`)
-- [ ] Release SOPD post-training and single-step distillation code
-
----
 
 ## 📝 Citation
 
