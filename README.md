@@ -14,9 +14,11 @@
 <p align="center"><sup>1</sup> The Hong Kong Polytechnic University, <sup>2</sup> OPPO Research Institute
 
 <p align="center">
-[Preprint](https://img.shields.io/badge/2026-blue?logo=cvf&logoColor=blue)&nbsp; [](https://img.shields.io/badge/ArXiv%20-Paper-b31b1b?logo=arxiv&logoColor=red)(https://arxiv.org/pdf/2612.36321)&nbsp; [weights](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-model%20weights-blue)&nbsp; [weights](https://img.shields.io/badge/modelscope-model%20weights-blue)&nbsp;
+  <img src="https://img.shields.io/badge/Preprint-2026-blue" alt="Preprint" height="20">&nbsp;
+  <a href="https://arxiv.org/abs/2612.36321"><img src="https://img.shields.io/badge/ArXiv-2612.36321-b31b1b?logo=arxiv&logoColor=red" alt="arXiv" height="20"></a>&nbsp;
+  <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Coming%20Soon-blue" alt="Hugging Face" height="20">&nbsp;
+  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?logo=apache&logoColor=white" alt="License" height="20"></a>
 </p>
-
 ---
 
 
