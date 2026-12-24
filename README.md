@@ -19,7 +19,6 @@
   <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Coming%20Soon-blue" alt="Hugging Face" height="20">&nbsp;
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?logo=apache&logoColor=white" alt="License" height="20"></a>
 </p>
----
 
 
 ## 💡 Key Idea: Why Sub-trajectory On-Policy Distillation (SOPD)?
