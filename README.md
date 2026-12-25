@@ -65,7 +65,7 @@ optimizer.step()                                            # update student LoR
 * **Velocity-Space On-Policy Alignment** — Matching velocities ($`\|v_t^{\text{stu}} - v_t^{\text{tea}}\|_2^2`$) along the student's self-generated trajectory avoids the implicit timestep-dependent reweighting introduced by $\hat{x}_{t-1}$, $\hat{\epsilon}$, or $\hat{x}_0$ objectives, yielding the strongest restoration quality (`27.55 dB` vs. `26.95 / 26.68 / 27.21 dB`).
 * **Two-Stage Sub-trajectory OPD (SOPD)** —
   * **Sampling**: Uniformly sample a window start $s \sim \mathcal{U}(\{1, \dots, T - w + 1\})$ (synchronized across ranks), run a full $T$-step no-grad rollout of the student in VAE latent space, and extract & detach (`stopgrad`) the $w$ consecutive states $\{x_s, \dots, x_{s+w-1}\}$.
-  * **Optimization**: For each state in the $w$-step window, align the task-prompt-free student's velocity prediction with the frozen task-$k$ teacher, backpropagating and accumulating gradients step-by-step to update only the student's LoRA parameters.
+  * **Optimization**: For each state in the $w$-step window, align the task-prompt-free student's velocity prediction with the frozen task-$`k`$ teacher, backpropagating and accumulating gradients step-by-step to update only the student's LoRA parameters.
 * **Single-Step Restoration (`SOPD-UIR-s1`)** — Using Shortcut Models conditioned on step size $d$ (combining velocity supervision from the frozen multi-step `SOPD-UIR` with a self-consistency loss $\mathcal{L}_{\text{SC}}$), we distill `SOPD-UIR` into a 1-step restorer ($d = 1$ at inference) that preserves the gains of SOPD.
 
 ---
